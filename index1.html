@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Risk Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 240px;
+            background: #111827;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .menu-title {
+            color: #9ca3af;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin: 20px 10px 10px;
+        }
+
+        .menu-item {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            color: #d1d5db;
+        }
+
+        .menu-item.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #166534;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .stat-card p {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h2 {
+            font-size: 26px;
+        }
+
+        /* CONTENT */
+
+        .content {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            margin-bottom: 5px;
+        }
+
+        .card-description {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* RESULT */
+
+        .result-card {
+            text-align: center;
+        }
+
+        .risk-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 25px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #eff6ff;
+            border: 10px solid #bfdbfe;
+        }
+
+        .risk-circle span {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .risk-circle small {
+            color: #6b7280;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #6b7280;
+        }
+
+        .result-value {
+            font-weight: 700;
+        }
+
+        .decision {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 8px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 700;
+        }
+
+        /* ADVANCED */
+
+        .advanced {
+            margin-top: 20px;
+        }
+
+        .advanced summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width: 700px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🛡 Payment <span>Risk</span>
+        </div>
+
+        <div class="menu-title">
+            Monitoring
+        </div>
+
+        <div class="menu-item active">
+            Dashboard
+        </div>
+
+        <div class="menu-item">
+            Transactions
+        </div>
+
+        <div class="menu-title">
+            Intelligence
+        </div>
+
+        <div class="menu-item">
+            Risk Analytics
+        </div>
+
+        <div class="menu-item">
+            Model Insights
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Risk Dashboard</h1>
+                <p style="color:#6b7280;">
+                    AI-powered payment fraud detection
+                </p>
+            </div>
+
+            <div class="status">
+                ● AI Engine Online
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Model</p>
+                <h2>Random Forest</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>ROC-AUC</p>
+                <h2>93.91%</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>PR-AUC</p>
+                <h2>80.12%</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Transactions</p>
+                <h2>284K+</h2>
+            </div>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="content">
+
+
+            <!-- TRANSACTION FORM -->
+
+            <div class="card">
+
+                <h2>Analyze Transaction</h2>
+
+                <p class="card-description">
+                    Enter transaction features to evaluate fraud risk.
+                </p>
+
+
+                <form id="predictionForm">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Transaction Time</label>
+                            <input id="Time" type="number" value="50000">
+                        </div>
+
+                        <div>
+                            <label>Transaction Amount</label>
+                            <input id="Amount" type="number" value="500" step="0.01">
+                        </div>
+
+                    </div>
+
+
+                    <details class="advanced">
+
+                        <summary>
+                            Advanced Transaction Features (V1–V28)
+                        </summary>
+
+                        <div class="form-grid">
+
+                            <div>
+                                <label>V1</label>
+                                <input id="V1" type="number" value="-1.2" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V2</label>
+                                <input id="V2" type="number" value="0.8" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V3</label>
+                                <input id="V3" type="number" value="1.1" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V4</label>
+                                <input id="V4" type="number" value="2.5" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V5</label>
+                                <input id="V5" type="number" value="-0.5" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V6</label>
+                                <input id="V6" type="number" value="0.3" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V7</label>
+                                <input id="V7" type="number" value="-1.2" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V8</label>
+                                <input id="V8" type="number" value="0.2" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V9</label>
+                                <input id="V9" type="number" value="-0.8" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V10</label>
+                                <input id="V10" type="number" value="-2.1" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V11</label>
+                                <input id="V11" type="number" value="1.5" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V12</label>
+                                <input id="V12" type="number" value="-2.0" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V13</label>
+                                <input id="V13" type="number" value="0.4" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V14</label>
+                                <input id="V14" type="number" value="-2.5" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V15</label>
+                                <input id="V15" type="number" value="0.2" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V16</label>
+                                <input id="V16" type="number" value="-1.1" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V17</label>
+                                <input id="V17" type="number" value="-2.2" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V18</label>
+                                <input id="V18" type="number" value="-0.5" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V19</label>
+                                <input id="V19" type="number" value="0.3" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V20</label>
+                                <input id="V20" type="number" value="0.1" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V21</label>
+                                <input id="V21" type="number" value="0.2" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V22</label>
+                                <input id="V22" type="number" value="-0.1" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V23</label>
+                                <input id="V23" type="number" value="0.05" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V24</label>
+                                <input id="V24" type="number" value="-0.2" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V25</label>
+                                <input id="V25" type="number" value="0.1" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V26</label>
+                                <input id="V26" type="number" value="0.05" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V27</label>
+                                <input id="V27" type="number" value="0.1" step="0.01">
+                            </div>
+
+                            <div>
+                                <label>V28</label>
+                                <input id="V28" type="number" value="-0.05" step="0.01">
+                            </div>
+
+                        </div>
+
+                    </details>
+
+
+                    <button type="submit">
+                        Analyze Transaction
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- RESULT -->
+
+            <div class="card result-card">
+
+                <h2>Risk Assessment</h2>
+
+                <p class="card-description">
+                    AI model prediction
+                </p>
+
+
+                <div class="risk-circle">
+
+                    <span id="riskScore">
+                        0
+                    </span>
+
+                    <small>
+                        / 100
+                    </small>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span class="result-label">
+                        Fraud Probability
+                    </span>
+
+                    <span class="result-value" id="probability">
+                        0%
+                    </span>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span class="result-label">
+                        Risk Level
+                    </span>
+
+                    <span class="result-value" id="riskLevel">
+                        LOW
+                    </span>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span class="result-label">
+                        Model
+                    </span>
+
+                    <span class="result-value">
+                        Random Forest
+                    </span>
+
+                </div>
+
+
+                <div class="decision" id="decision">
+
+                    APPROVE
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const form = document.getElementById("predictionForm");
+
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+
+    const transaction = {};
+
+
+    const fields = [
+
+        "Time",
+        "V1", "V2", "V3", "V4",
+        "V5", "V6", "V7", "V8",
+        "V9", "V10", "V11", "V12",
+        "V13", "V14", "V15", "V16",
+        "V17", "V18", "V19", "V20",
+        "V21", "V22", "V23", "V24",
+        "V25", "V26", "V27", "V28",
+        "Amount"
+
+    ];
+
+
+    fields.forEach(field => {
+
+        transaction[field] =
+            parseFloat(
+                document.getElementById(field).value
+            );
+
+    });
+
+
+    try {
+
+        const response = await fetch(
+            "/api/predict",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(transaction)
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+
+            throw new Error(data.error);
+
+        }
+
+
+        const prediction = data.prediction;
+
+
+        document.getElementById("probability")
+            .textContent =
+            (prediction.fraud_probability * 100)
+            .toFixed(2) + "%";
+
+
+        document.getElementById("riskScore")
+            .textContent =
+            prediction.risk_score;
+
+
+        document.getElementById("riskLevel")
+            .textContent =
+            prediction.risk_level;
+
+
+        document.getElementById("decision")
+            .textContent =
+            prediction.decision;
+
+
+        /* Change result colors */
+
+        const decision =
+            document.getElementById("decision");
+
+
+        if (prediction.risk_level === "HIGH") {
+
+            decision.style.background = "#fee2e2";
+            decision.style.color = "#991b1b";
+
+        }
+
+        else if (prediction.risk_level === "MEDIUM") {
+
+            decision.style.background = "#fef3c7";
+            decision.style.color = "#92400e";
+
+        }
+
+        else {
+
+            decision.style.background = "#dcfce7";
+            decision.style.color = "#166534";
+
+        }
+
+
+    }
+
+    catch(error) {
+
+        alert(
+            "Prediction failed: " +
+            error.message
+        );
+
+        console.error(error);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

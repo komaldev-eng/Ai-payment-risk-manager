@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Payment Risk Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+
+            <div>
+                <h2>RiskGuard</h2>
+                <span>AI Payment Security</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <a href="#" class="nav-item active">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="#analyzer" class="nav-item">
+                <span>⌕</span>
+                Transaction Analyzer
+            </a>
+
+            <a href="#model" class="nav-item">
+                <span>◈</span>
+                AI Model
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>System Online</strong>
+                    <small>AI engine operational</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">PAYMENT SECURITY</p>
+
+                <h1>Transaction Intelligence</h1>
+
+                <p class="subtitle">
+                    AI-powered fraud detection and real-time risk assessment
+                </p>
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                Live
+            </div>
+
+        </header>
+
+
+        <!-- STAT CARDS -->
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">↗</div>
+
+                <div>
+                    <span>Total Transactions</span>
+                    <strong id="totalTransactions">0</strong>
+                    <small>Processed dataset</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">⚠</div>
+
+                <div>
+                    <span>Fraud Detected</span>
+                    <strong id="fraudDetected">0</strong>
+                    <small>Real-world dataset</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">◎</div>
+
+                <div>
+                    <span>Average Risk</span>
+                    <strong id="averageRisk">0</strong>
+                    <small>Random Forest</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">✓</div>
+
+                <div>
+                    <span>Approval Rate</span>
+                    <strong id="approvalRate">0%</strong>
+                    <small>Transaction Approved</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYZER -->
+        <section class="dashboard-grid" id="analyzer">
+
+
+            <!-- TRANSACTION FORM -->
+            <div class="card analyzer-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <p class="card-label">TRANSACTION ANALYZER</p>
+
+                        <h2>Evaluate a Payment</h2>
+
+                        <p>
+                            Enter transaction details to calculate fraud risk.
+                        </p>
+
+                    </div>
+
+                    <div class="secure-badge">
+                        🔒 Secure
+                    </div>
+
+                </div>
+
+
+                <form id="predictionForm">
+                      <div class="demo-transactions">
+
+    <p class="demo-label">Quick Demo</p>
+
+    <div class="demo-buttons">
+
+        <button type="button"
+                class="demo-btn low"
+                onclick="loadDemo('low')">
+            🟢 Normal Payment
+        </button>
+
+        <button type="button"
+                class="demo-btn medium"
+                onclick="loadDemo('medium')">
+            🟡 Suspicious Payment
+        </button>
+
+        <button type="button"
+                class="demo-btn high"
+                onclick="loadDemo('high')">
+            🔴 High-Risk Payment
+        </button>
+
+    </div>
+
+</div>
+                    <div class="primary-fields">
+
+                        <div class="input-group">
+
+                            <label for="Amount">
+                                Transaction Amount
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <span>₹</span>
+
+                                <input
+                                    type="number"
+                                    id="Amount"
+                                    value="500"
+                                    step="0.01"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="Time">
+                                Transaction Time
+                            </label>
+
+                            <input
+                                type="number"
+                                id="Time"
+                                value="50000"
+                                required
+                            >
+
+                            <small>
+                                Seconds elapsed from dataset start
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADVANCED FEATURES -->
+
+                    <details class="advanced">
+
+                        <summary>
+                            <span>
+                                Advanced Transaction Features
+                            </span>
+
+                            <small>
+                                V1 – V28
+                            </small>
+                        </summary>
+
+
+                        <div class="feature-grid">
+
+                            <div class="input-group">
+                                <label>V1</label>
+                                <input type="number" id="V1"
+                                       value="-1.2" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V2</label>
+                                <input type="number" id="V2"
+                                       value="0.8" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V3</label>
+                                <input type="number" id="V3"
+                                       value="1.1" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V4</label>
+                                <input type="number" id="V4"
+                                       value="2.5" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V5</label>
+                                <input type="number" id="V5"
+                                       value="-0.5" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V6</label>
+                                <input type="number" id="V6"
+                                       value="0.3" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V7</label>
+                                <input type="number" id="V7"
+                                       value="-1.2" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V8</label>
+                                <input type="number" id="V8"
+                                       value="0.2" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V9</label>
+                                <input type="number" id="V9"
+                                       value="-0.8" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V10</label>
+                                <input type="number" id="V10"
+                                       value="-2.1" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V11</label>
+                                <input type="number" id="V11"
+                                       value="1.5" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V12</label>
+                                <input type="number" id="V12"
+                                       value="-2.0" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V13</label>
+                                <input type="number" id="V13"
+                                       value="0.4" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V14</label>
+                                <input type="number" id="V14"
+                                       value="-2.5" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V15</label>
+                                <input type="number" id="V15"
+                                       value="0.2" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V16</label>
+                                <input type="number" id="V16"
+                                       value="-1.1" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V17</label>
+                                <input type="number" id="V17"
+                                       value="-2.2" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V18</label>
+                                <input type="number" id="V18"
+                                       value="-0.5" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V19</label>
+                                <input type="number" id="V19"
+                                       value="0.3" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V20</label>
+                                <input type="number" id="V20"
+                                       value="0.1" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V21</label>
+                                <input type="number" id="V21"
+                                       value="0.2" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V22</label>
+                                <input type="number" id="V22"
+                                       value="-0.1" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V23</label>
+                                <input type="number" id="V23"
+                                       value="0.05" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V24</label>
+                                <input type="number" id="V24"
+                                       value="-0.2" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V25</label>
+                                <input type="number" id="V25"
+                                       value="0.1" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V26</label>
+                                <input type="number" id="V26"
+                                       value="0.05" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V27</label>
+                                <input type="number" id="V27"
+                                       value="0.1" step="any" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>V28</label>
+                                <input type="number" id="V28"
+                                       value="-0.05" step="any" required>
+                            </div>
+
+                        </div>
+
+                    </details>
+
+
+                    <button type="submit" class="analyze-btn">
+
+                        <span>Analyze Transaction</span>
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- RISK RESULT -->
+            <div class="card risk-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <p class="card-label">AI RISK ASSESSMENT</p>
+
+                        <h2>Transaction Risk</h2>
+
+                    </div>
+
+                    <span class="ai-badge">
+                        AI
+                    </span>
+
+                </div>
+
+
+                <div id="loading" class="loading hidden">
+                    Analyzing transaction...
+                </div>
+
+
+                <div id="result">
+
+                    <div class="risk-score-container">
+
+                        <div class="risk-circle">
+
+                            <div>
+
+                                <strong id="riskScore">
+                                    --
+                                </strong>
+
+                                <span>/100</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="risk-level">
+
+                            <span>Risk Level</span>
+
+                            <strong id="riskLevel">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="probability-section">
+
+                        <div class="probability-header">
+
+                            <span>Fraud Probability</span>
+
+                            <strong id="probability">
+                                --
+                            </strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                id="probabilityBar"
+                                class="progress-bar">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="decision-box">
+
+                        <span>Recommended Action</span>
+
+                        <strong id="decision">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODEL SECTION -->
+
+        <section class="card model-card" id="model">
+
+            <div class="card-header">
+
+                <div>
+
+                    <p class="card-label">
+                        MACHINE LEARNING MODEL
+                    </p>
+
+                    <h2>Model Intelligence</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="model-grid">
+
+                <div class="model-item">
+
+                    <span>Algorithm</span>
+
+                    <strong>Random Forest</strong>
+
+                </div>
+
+                <div class="model-item">
+
+                    <span>Training Samples</span>
+
+                    <strong>226,980</strong>
+
+                </div>
+
+                <div class="model-item">
+
+                    <span>Features</span>
+
+                    <strong>30</strong>
+
+                </div>
+
+                <div class="model-item">
+
+                    <span>PR-AUC</span>
+
+                    <strong>0.8012</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+   <!-- TRANSACTION HISTORY -->
+
+<section class="card history-card" id="history">
+
+    <div class="card-header">
+
+        <div>
+            <p class="card-label">TRANSACTION HISTORY</p>
+
+            <h2>Recent Transactions</h2>
+
+            <p>
+                Previously analyzed payment transactions.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            class="refresh-btn"
+            onclick="loadHistory()">
+            ↻ Refresh
+        </button>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Amount</th>
+                    <th>Fraud Probability</th>
+                    <th>Risk Score</th>
+                    <th>Risk Level</th>
+                    <th>Decision</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyBody">
+
+                <tr>
+                    <td colspan="7">
+                        No transactions yet.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="card explanation-card" id="explanation">
+
+    <div class="card-header">
+
+        <div>
+            <p class="card-label">
+                EXPLAINABLE AI
+            </p>
+
+            <h2>Why Does the Model Make This Decision?</h2>
+
+            <p>
+                Top features influencing fraud detection.
+            </p>
+        </div>
+
+        <span class="ai-badge">
+            XAI
+        </span>
+
+    </div>
+
+
+    <div id="explanationList" class="explanation-list">
+
+        <div class="explanation-loading">
+            Loading model insights...
+        </div>
+
+    </div>
+
+</section>
+        <footer>
+
+            <span>AI Payment Risk Manager</span>
+
+            <span>Fraud Detection • Machine Learning • Explainable AI</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
